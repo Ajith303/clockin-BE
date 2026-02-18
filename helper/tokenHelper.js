@@ -6,9 +6,9 @@ const tokenHelper = {};
 
 const expireTime = process.env.EXPIRE_TIME || "1d";
 
-tokenHelper.genarateAccessToken = (userId, email, secretKey) => {
-    const accessToken = jwt.sign({ userId, email }, secretKey, { expiresIn: expireTime });
-    return accessToken;  // ✅ return token
+// ✅ fixed typo 'genarateAccessToken' -> 'generateAccessToken'
+tokenHelper.generateAccessToken = (userId, email, secretKey) => {
+    return jwt.sign({ userId, email }, secretKey, { expiresIn: expireTime });
 };
 
 tokenHelper.verifyAccessToken = (token, secretKey) => {

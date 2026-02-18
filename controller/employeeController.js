@@ -43,28 +43,32 @@ employeeController.getEmployee = async (req) => {
 };
 
 employeeController.EmployeeLogin = async (req) => {
-    try {
-        const body = req.body;
+  try {
+    const body = req.body;
 
-        if (!body.email) return { code: 400, status: false, message: "Email is required" };
-        if (!body.password) return { code: 400, status: false, message: "Password is required" };
+    if (!body.email) return { code: 400, status: false, message: "Email is required" };
+    if (!body.password) return { code: 400, status: false, message: "Password is required" };
 
-        const findMail = await employeeDal.findMail(body.email);
-        if (!findMail.status || !findMail.data) return { code: 400, status: false, message: "Invalid Email" };
+    const findMail = await employeeDal.findMail(body.email);
+    if (!findMail.status || !findMail.data) return { code: 400, status: false, message: "Invalid Email" };
 
-        const user = findMail.data;
-        const isMatch = await bcrypt.compare(body.password, user.password);
-        if (!isMatch) return { code: 400, status: false, message: "Invalid Password" };
+    const user = findMail.data;
 
-        const token = tokenHelper.genarateAccessToken(user._id, user.email, secretKey);
-        const userData = user.toObject();
-        userData.token = token;
+    const isMatch = await bcrypt.compare(body.password, user.password);
+    if (!isMatch) return { code: 400, status: false, message: "Invalid Password" };
 
-        return { code: 200, status: true, message: "Login successfully", data: userData };
+    // ✅ Use correct token generation function
+    const token = tokenHelper.generateAccessToken(user._id, user.email, secretKey);
 
-    } catch (err) {
-        return { code: 500, status: false, message: err ? err.message : "Internal server error" };
-    }
+    // Attach token to user object for frontend
+    const userData = user.toObject();
+    userData.token = token;
+
+    return { code: 200, status: true, message: "Login successful", data: userData };
+
+  } catch (err) {
+    return { code: 500, status: false, message: err?.message || "Internal server error" };
+  }
 };
 
 employeeController.employeeUpdate = async (req) => {
