@@ -1,5 +1,4 @@
 import attendanceModel from "../model/attendanceModel.js";
-
 const attendanceDal = {};
 
 attendanceDal.attendanceCheckIn = async (req) => {
@@ -17,7 +16,7 @@ attendanceDal.findOpenAttendance = async (employeeId) => {
     try {
         return await attendanceModel.findOne({ 
             employeeId, 
-            checkOutTime: null  // Checkout பண்ணல்லன்னு meaning
+            checkOutTime: null  
         });
     } catch (err) {
         return null;
@@ -39,11 +38,9 @@ attendanceDal.attendanceCheckOut = async (id, data) => {
             data,
             { new: true }
         );
-
         if (result) {
             return { status: true, message: "success", data: result };
         }
-
         return { status: false, message: "failed", data: {} };
     } catch (err) {
         return { status: false, message: err ? err.message : "internal server error" };
@@ -57,10 +54,8 @@ attendanceDal.updateTask = async (id, task) => {
             { task },
             { new: true }
         );
-
         if (result) return { status: true, data: result };
         return { status: false, message: "Task update failed" };
-
     } catch (err) {
         return { status: false, message: err.message };
     }
@@ -74,13 +69,10 @@ attendanceDal.submitAttendance = async (id) => {
             { submit: true },
             { new: true }
         );
-
         if (result) {
             return { status: true, data: result };
         }
-
         return { status: false, message: "Submit failed" };
-
     } catch (err) {
         return { status: false, message: err ? err.message : "Internal Server Error" };
     }

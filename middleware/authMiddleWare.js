@@ -32,7 +32,6 @@ const AuthMiddleWare = async (req, res, next) => {
             return res.status(401).json({ status: false, message: "User not found in database" });
         }
 
-        // ✅ Attach the user to the request
         req.user = user;
 
         next();

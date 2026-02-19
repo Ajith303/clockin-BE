@@ -1,5 +1,4 @@
-import employeeModel from "../model/employeeModel.js"; // ✅ Only employee model
-
+import employeeModel from "../model/employeeModel.js"; 
 const employeeDal = new Object();
 
 employeeDal.createEmploye = async (req) => {
@@ -53,4 +52,4 @@ employeeDal.deleteEmployee = async (id) => {
     }
 };
 
-export default employeeDal; // ✅ Only employee dal export
+export default employeeDal; 
